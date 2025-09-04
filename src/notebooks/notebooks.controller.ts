@@ -28,7 +28,9 @@ export class NotebooksController {
   }
 
   @Post()
-  async create(@Body() createNotebookDto: CreateNotebookDto): Promise<Notebook> {
+  async create(
+    @Body() createNotebookDto: CreateNotebookDto,
+  ): Promise<Notebook> {
     try {
       return await this.notebooksService.create(createNotebookDto);
     } catch (error) {
